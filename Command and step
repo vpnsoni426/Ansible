@@ -1,5 +1,6 @@
-PermitRootLogin yes
-PasswordAuthentication yes  ( we are able to login )
+
+w - Show who is logged on and what they are doing.
+
 
 Part 1 Create 3 ubuntu VM’s or Docker container 
 Step 1 Go to docker playground create an  instance / node and create 3 Ubuntu  container 
@@ -25,7 +26,7 @@ Step 4 go to ansible_master container  update the ubuntu and install some depend
 
 docker exec -it ansible_master bash
 apt update
-apt install python-is-python3 vim iputils-ping openssh-client -y
+apt install python-is-python3 vim iputils-ping openssh-client -y  (all machine need to run this command 
                            Geographical area 6 city 44
 apt install software-properties-common
 add-apt-repository --yes --update ppa:ansible/ansible
@@ -38,7 +39,6 @@ ansible --version
 
 --------------------------------
 
-
 Part 3 Setup n number of target machines (2)/ container(2)Login to Target and setup target 1 
 
 Step 5  Login to target 1 
@@ -48,13 +48,16 @@ Step 6 Update and install SSH and required dependencies
 apt update
 apt install vim python-is-python3 iputils-ping openssh-client -y
 apt-get install openssh-client openssh-server -y
-Geographical area 6 city 44
+Geographical area 5 city 43
 
 Step 7 edit sshd_config to allow SSH and root login as ansible requires
+apt-get install openssh-client openssh-server -y
 
 cd /etc/ssh 
 vi sshd_config
 uncomment the parameter and modify the permission to yes PermitRootLogin yes and PasswordAuthentication yes
+PermitRootLogin yes
+PasswordAuthentication yes  ( we are able to login )
 
 Step 8 Start the service ssh if its not running
 service ssh status
